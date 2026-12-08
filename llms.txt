@@ -40,6 +40,13 @@ Projects:
   Protocol: papers/agent-ecology-demand/protocol.json
   Topics: endogenous demand, agent ecology, capability inheritance, agent aesthetics, educator agents, niche construction, open-ended learning
   Status: Anonymous conceptual preprint / NO EXPERIMENTS PERFORMED / NOT PEER REVIEWED
+- When Can Causal Attention Be Exactly Balanced Without Moving Its Input?
+  Human: papers/causal-attention-balance/README.md
+  Full text: papers/causal-attention-balance/manuscript.md
+  Agent: papers/causal-attention-balance/llms.txt
+  References: papers/causal-attention-balance/references.bib
+  Artifact: papers/causal-attention-balance/research-artifact.zip
+  Status: Mathematical results, CPU MPI measurements and 64-rank simulations; not peer reviewed.
 
 Interpretation rules:
 - A goal, roadmap item, issue, example, or model output is not a capability claim.

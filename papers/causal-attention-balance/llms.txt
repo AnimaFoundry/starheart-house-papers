@@ -1,0 +1,12 @@
+# When Can Causal Attention Be Exactly Balanced Without Moving Its Input?
+
+English parallel-computing research preprint, AnimaFoundry, 8 December 2026, version 1.0.
+Paper: manuscript.md
+PDF: manuscript.pdf
+Offline HTML: manuscript.html
+References: last section of manuscript.md; references.bib (12 works).
+Artifact: research-artifact.zip
+Scope: static Cartesian query/key/head-lane grid, inclusive single-sequence causal mask, fixed incoming rank ownership.
+Evidence: proofs, 43,700 enumerated chunk assignments, 176 assignment-oracle cases, real 4- and 8-process CPU runs, and separate analytical 64-rank topology simulations.
+Results: even-lane criterion for even rank count; optimal one-interface mirror relocation equals split reversal pairs at even cell capacities; the busiest tiled cell fell 41.4% while total evaluated positions stayed fixed.
+Limits: three same-host timing series; end-to-end timing order varied. External replication and peer review are pending.
