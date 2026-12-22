@@ -7,8 +7,10 @@
  function showPhone(command){
   story.hidden=true;frame.hidden=false;
   if(command)window.scrollTo(0,0);
-  if(command==='tone'){dispatch('peer');dispatch('sound')}
-  else if(command&&command!=='phone')dispatch(command);
+  // The large-portrait entry is a choice of partner, never a call or a mic request.
+  if(command==='phone'){disable();dispatch('select-peer')}
+  else if(command==='tone'){dispatch('peer');dispatch('sound')}
+  else if(command)dispatch(command);
   if(command&&!dialog.open){$('name').tabIndex=-1;$('name').focus({preventScroll:true})}
  }
  story.addEventListener('click',e=>{

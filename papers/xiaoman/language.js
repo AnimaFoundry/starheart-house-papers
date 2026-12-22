@@ -2,32 +2,35 @@
 'use strict';
 const english=typeof location!=='undefined'&&new URLSearchParams(location.search).get('lang')==='en';
 const glossary={
+ '聊友关系仅限本页。刷新或关闭后，要重新邀请。':'This is a demo. If you refresh or close this page, you will need a new invitation.',
+ '对方选择了先不加。':'They declined the invitation.',
+ '双方同意，已模拟回拨。':'Both agreed. This is a simulated callback.',
  '人工智能 · 麦克风已关':'AI · Mic off',
- '我的聊友':'Saved peer','模拟接通。年轻声示范。':'Simulated call. Youthful voice sample. ','的模拟来电。想接请说接听，不想接就说不接。':' is calling in the demo. You can accept or decline.',
+ '本页模拟聊友':'Demo peer on this page','模拟接通。年轻声示范。':'Simulated call. Youthful voice sample. ','的模拟来电。想接请说接听，不想接就说不接。':' is calling in the demo. You can accept or decline.',
  '小满电话':'Xiaoman','怎么用':'Help','选择通话对象':'Choose a call partner','客服':'Listener','同龄聊友':'Peer','AI 小满':'AI Tutor',
- '小满电话 · 0.3':'Xiaoman · 0.3','陪伴电话体验':'Try a call','模拟通话体验':'Call demo','模拟通话 · ':'Demo call · ',
+ '小满电话 · 0.3.1':'Xiaoman · 0.3.1','陪伴电话体验':'Try a call','模拟通话体验':'Call demo','模拟通话 · ':'Demo call · ',
  '陈阿姨':'Ms Chen','周老师':'Mr Zhou','客服小林':'Lin','演示版 · 不会拨给真人':'Demo only · No live calls',
  '同龄聊友 · 模拟人物':'Simulated peer','客服演示 · 无真人接听':'Simulated listener','人工智能 · 预设对话':'AI · Scripted responses',
- '模拟通话已结束':'Demo call ended','邀请对方做聊友':'Invite a peer','对方视角 · 模拟来信':'Simulated invitation received','模拟来电':'Simulated call',
+ '模拟通话已结束':'Demo call ended','模拟邀请 · 不会发给真人':'Practice invitation · No message sent','对方视角 · 模拟来信':'Simulated invitation received','模拟来电':'Simulated call',
  '点一下照片，就能打电话':'Tap the photo to try a call.','点一下头像，试试通话':'Tap the portrait to try a call.',
  '开启语音':'Enable voice','语音已开 · 关闭':'Mic on · Turn off','关闭麦克风':'Turn off mic','取消开麦':'Cancel microphone',
  '语音已开':'Mic on','正在开启语音':'Starting mic','试着说“小满，打电话”':'Say “Helper, make a call.”',
  '点“选音色”试听不同声音':'Choose a voice to hear a sample.','说“小满，用我的原声”':'Say “Helper, use my original voice.”',
- '下次还能找到这位聊友':'You can call this peer again.','下次还想跟对方聊吗？':'Would you like to talk again?',
- '“下次有空，我们再聊聊？”':'“Shall we talk another day?”','想和您做聊友，点照片听来信':'Tap the photo to hear the invitation.',
+ '你们已是模拟聊友，可以在这页再拨。':'You can call this demo peer again here.','想试着邀请对方做聊友吗？':'Would you like to try sending an invitation?',
+ '“愿意和我做聊友吗？”':'“Would you like to be my chat partner?”','您愿意做聊友吗？可以同意，也可以拒绝。':'Would you like to be peers? You can accept or decline.',
  '想和您聊一会儿':'Would you like to talk?','想再打一次吗？':'Would you like to call again?','想学点什么？可以从分数开始。':'Shall we start with fractions?',
  '您想聊聊，还是只想有人听？':'Would you like someone to listen?',
  '麦克风已关。请勿透露隐私。':'Mic off. Please keep private matters private.',
  '停止播放':'Stop','打开小满服务':'Open the assistant','听来信':'Play message','听邀请':'Hear invitation',
  '再打一次':'Call again','叫小满':'Assistant','挂断':'Hang up','加为聊友':'Invite peer','回到首页':'Home',
  '发送邀请':'Send invite','算了':'Cancel','同意并回拨':'Accept and call back','先不加':'Decline','接听':'Answer','先不接':'Decline',
- '已取消邀请':'Invitation cancelled.','已拒接。':'Call declined.','已经是聊友了。':'You are already connected.',
+ '已取消邀请':'Invitation cancelled.','已拒接。':'Call declined.','你们已是本页的模拟聊友。':'You are demo peers on this page.',
  '麦克风已关闭':'Mic off','麦克风已关闭。':'Mic off.','我在，请说。':'Go ahead.','我在，请说':'Go ahead.',
  '没听明白。请再说一次，或说“小满，帮助”。':'Please try again, or say “Helper, help.”',
  '听一遍用法':'Hear instructions','换个人':'Switch peer','试接电话':'Try incoming call','想做什么？':'How can I help?',
  '声音和照片':'Voice and photo','了解演示版':'About the demo','恢复正常语速':'Normal pace','说慢一点':'Speak slowly',
  '恢复正常音量':'Normal volume','声音轻一点':'Softer voice','我的音色':'My voice','恢复原照':'Original photo','照片柔光':'Soft light',
- '找话题':'A topic','听新闻':'News','听天气':'Weather','听小曲':'Melody','选音色':'Voices','已是聊友':'Connected',
+ '找话题':'A topic','听新闻':'News','听天气':'Weather','听小曲':'Melody','选音色':'Voices','已是聊友':'Demo peers',
  '语音没能开启，请直接点照片或按钮。':'Voice unavailable. Use the buttons.',
  '这台设备不能朗读，请看文字。':'Speech unavailable. Text shown below.',
  '未能朗读，请检查中文语音。':'Read-aloud unavailable on this device.',
@@ -85,7 +88,7 @@ const glossary={
  '这里是小满的预设对话演示。':'This is a scripted demonstration.',
  '您听到的是同龄聊友的合成示范音。':'This is the simulated voice of a peer.',
  '这里是客服演示，没有真人接听。':'This is a simulated listener. There is no live operator.',
- '下次有空，我们再聊聊？':'Shall we talk another day?'
+ '愿意和我做聊友吗？':'Would you like to be my chat partner?'
 };
 function tr(s){
  if(!english||!s)return s;

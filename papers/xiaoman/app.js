@@ -22,6 +22,9 @@ let person=0,state='home',panel='',started=0,mic=false,ready=false,reader=null,r
 let caption='',playing=false,last='',armed=0,lastHeard=0,slow=false,quiet=false,bright=false,youth=false,topic=-1;
 let sound=null,notes=[],serial=0,timer,utterance,prior='home',previousPerson=0,connected=false;
 if(S)S.getVoices();
+// Invitation state lives only in this document. Keep its limit visible even during a topic or voice preview.
+const peerScope='聊友关系仅限本页。刷新或关闭后，要重新邀请。';
+const withScope=t=>tr(t)+(english?' ':'')+tr(peerScope);
 const name=whoLabel, elapsed=()=>Math.floor((Date.now()-started)/1000);
 const two=n=>String(n).padStart(2,'0');
 const clock=()=>{if(state==='call'&&page!=='urgent')$('status').textContent=tr('模拟通话 · ')+two(Math.floor(elapsed()/60))+':'+two(elapsed()%60)};
@@ -35,6 +38,9 @@ function render(){
  $('identity').textContent=describe();
  const calling=state==='call', invitation=state==='inbox', adding=state==='request', end=state==='end';
  const who=name(),saved=peer()&&friend[person];
+ const scope=$('peer-scope');
+ scope.hidden=!(peer()&&page!=='urgent'&&(adding||invitation||(saved&&['home','call','end'].includes(state))));
+ scope.textContent=scope.hidden?'':tr(peerScope);
  $('name').textContent=page==='urgent'?'请直接求助':['garden','future','faith','bless'].includes(page)?'芳草之地':page==='quiet'?'安静陪伴':who;
  $('face').hidden=page==='urgent'||page==='quiet';
  $('face').className='face '+mode+(peer()&&person?' man':'')+(playing?' talking':'')+(bright?' beauty':'');
@@ -42,9 +48,9 @@ function render(){
  $('emblem').innerHTML=playing?icon('stop'):calling?'<span class="wave"><i></i><i></i><i></i><i></i><i></i></span>':icon(invitation||adding?'mail':'phone');
  const label=mic?(ready?'语音已开':'正在开启语音'):'开启语音';
  const listening=mic&&ready;
- $('status').textContent=({home:saved?'我的聊友':'陪伴电话体验',end:'模拟通话已结束',request:'邀请对方做聊友',inbox:'对方视角 · 模拟来信',incoming:'模拟来电'})[state]||'模拟通话';
+ $('status').textContent=({home:saved?'本页模拟聊友':'陪伴电话体验',end:'模拟通话已结束',request:'模拟邀请 · 不会发给真人',inbox:'对方视角 · 模拟来信',incoming:'模拟来电'})[state]||'模拟通话';
  clock();
- const text={home:listening?'试着说“小满，打电话”':'点一下照片，就能打电话',call:listening?'说“小满，来个话题”':'想听点什么？点一下照片',end:saved?'下次还能找到这位聊友':'下次还想跟对方聊吗？',request:'“下次有空，我们再聊聊？”',inbox:'想和您做聊友，点照片听来信',incoming:'想和您聊一会儿'};
+ const text={home:listening?'试着说“小满，打电话”':'点一下照片，就能打电话',call:listening?'说“小满，来个话题”':'想听点什么？点一下照片',end:saved?'你们已是模拟聊友，可以在这页再拨。':'想试着邀请对方做聊友吗？',request:'“愿意和我做聊友吗？”',inbox:'您愿意做聊友吗？可以同意，也可以拒绝。',incoming:'想和您聊一会儿'};
  if(!peer()){
   text.home=listening?'试着说“小满，打电话”':'点一下头像，试试通话';
   text.end='想再打一次吗？';
@@ -209,14 +215,17 @@ function offerMic(){
 }
 function endCall(){
  disable();cancel();hide();notice();caption='';state='end';resetMode();connected=false;render();cue(false);
- speak('电话已挂断，麦克风已关闭。',false)
+ const goodbye='电话已挂断，麦克风已关闭。';
+ speak(peer()&&friend[person]?withScope(goodbye):goodbye,false)
 }
-function begin(){
+function begin(callback=false){
  resetMode();state='call';started=Date.now();connected=true;caption='';render();cue();
  if(bot()){sayLine('这里是预设对话。想学分数，做两道题，还是听句祝福？',true,()=>{if(ready)cue()});return}
  if(!peer()){sayLine('客服演示，没有真人接听。可以试试树洞，或去芳草之地。',true,()=>{if(ready)cue()});return}
  const line=friend[person]?'又见面啦，今天想聊点什么？':person?'你好，我是周老师。想跟你聊聊老上海。':'你好呀，我是陈阿姨。咱们聊聊吧。';
- speak('模拟接通。年轻声示范。'+line+(ready?(english?' Say Helper, then news, sing, or hang up.':'喊小满，可以听新闻、听曲儿，或者挂断。'):''),true,()=>{if(ready)cue()})
+ const greeting='模拟接通。年轻声示范。'+line;
+ const message=callback?withScope('双方同意，已模拟回拨。'):friend[person]?withScope(greeting):greeting;
+ speak(message+(ready?(english?' Say Helper, then news, sing, or hang up.':'喊小满，可以听新闻、听曲儿，或者挂断。'):''),true,()=>{if(ready)cue()})
 }
 function goHome(){
  hide();cancel();state='home';resetMode();connected=false;caption='';notice();render();
@@ -252,10 +261,10 @@ function dispatch(a,spoken=false){
   sheet('settings','声音和照片',btn('speed',slow?'恢复正常语速':'说慢一点')+btn('vol',quiet?'恢复正常音量':'声音轻一点')+(peer()&&state==='call'?btn('sound','我的音色'):'')+btn('light',bright?'恢复原照':'照片柔光')+'<p>只影响演示照片和合成声音。不会打开摄像头。</p>');return
  }
  if(a==='about'&&english){
-  sheet('about','About Xiaoman','<p>Every call and invitation runs on one device. All portraits are synthetic. The AI has scripted responses. No counselor, live peer or emergency service is connected.</p><p>Voice recognition may send audio to your browser’s provider. Please avoid private information. Quiet mode turns off the microphone.</p><details><summary>Voice examples</summary><p>Say “Helper” and a command such as “call a listener”, “call a peer”, “call the AI”, “teach me math”, “quiz me”, “the Meadow”, “sit quietly”, “stop”, “hang up” or “mic off”.</p></details><details><summary>Sample media</summary><p>Archived Shanghai weather from December 22, 2026, an original synthesized tune and a <a href="https://www.shanghai.gov.cn/nw17239/20261216/e62694e872bc4dcba8d92ad42ab65f18.html">December 16 news item</a>.</p></details><a href="/en/?sample=voice#choice">What if a word is dropped?</a><a href="https://animafoundry.ai/lab/xiaoman/xiaoman-source.zip" download>Download the code</a><a href="https://github.com/AnimaFoundry/starheart-house-papers/tree/main/papers/xiaoman">Source and tests on GitHub</a><a href="?lang=zh">中文</a><a href="/en/lab/">AnimaFoundry Lab</a>');return
+  sheet('about','About Xiaoman · 0.3.1','<p>Every call and invitation runs on one device. Refreshing or closing this page clears demo peers. No contact details are saved. All portraits are synthetic. The AI has scripted responses. No counselor, live peer or emergency service is connected.</p><p>Voice recognition may send audio to your browser’s provider. Please avoid private information. Quiet mode turns off the microphone.</p><details><summary>Voice examples</summary><p>Say “Helper” and a command such as “call a listener”, “call a peer”, “call the AI”, “teach me math”, “quiz me”, “the Meadow”, “sit quietly”, “stop”, “hang up” or “mic off”.</p></details><details><summary>Sample media</summary><p>Archived Shanghai weather from December 22, 2026, an original synthesized tune and a <a href="https://www.shanghai.gov.cn/nw17239/20261216/e62694e872bc4dcba8d92ad42ab65f18.html">December 16 news item</a>.</p></details><a href="/en/?sample=voice#choice">What if a word is dropped?</a><a href="xiaoman-source.zip" download>Download the code</a><a href="https://github.com/AnimaFoundry/starheart-house-papers/tree/main/papers/xiaoman">Source and tests on GitHub</a><a href="?lang=zh">中文</a><a href="/en/lab/">AnimaFoundry Lab</a>');return
  }
  if(a==='about'){
-  sheet('about','小满电话 · 0.3','<p>人物为合成头像，全部通话均为单机模拟。客服和聊友无人接听，AI 使用预设内容。不会拨打急救电话。</p><p>语音可能交给浏览器的云端服务处理。树洞入口会关麦。请勿在演示中讲述隐私。没有保密或救援承诺。</p><p>开启语音后，请保持页面在前台。可说“小满，休息吧”关闭麦克风。它不能联系家人、求助或代替照护。</p><details><summary>可用的语音指令</summary><p>没有按钮焦点时，可按空格键试拨、接听或挂断。语音模式下先叫“小满”，再说找客服、找同龄人、找人工智能、学数学、考考我、换个例子、芳草之地、听句祝福、静静陪我、用我的原声、打电话、换个人、模拟来电、接听、拒绝、加好友、确认发送、听来信、同意并回拨、取消、挂断、帮助、说慢点、轻点、报天气、播新闻、唱个曲儿、来个话题、再说一遍、停一下、休息吧。语音识别可能出错，随时可以手动停止。</p></details><details><summary>内容来源与志愿试用</summary><p>新闻来自<a href="https://www.shanghai.gov.cn/nw17239/20261216/e62694e872bc4dcba8d92ad42ab65f18.html" target="_blank" rel="noopener noreferrer">上海市政府网站 2026 年 12 月 16 日的宝山文旅报道</a>。天气取自 2026 年 12 月 22 日上海天气快照。小曲为原创合成音。</p><p>试用时请先介绍模拟性质。让体验者自己选择开始、暂停和结束，不记录谈话内容。目前没有真人匹配或报名服务。</p></details><a href="/?sample=voice#choice">试试漏掉一个「别」字</a><a href="https://animafoundry.ai/lab/xiaoman/xiaoman-source.zip" download>下载原型源码包</a><a href="https://github.com/AnimaFoundry/starheart-house-papers/tree/main/papers/xiaoman">GitHub · 公开源码与测试</a><a href="/lab/">返回 AnimaFoundry 实验室</a><a href="?lang=en">English</a>');return
+  sheet('about','小满电话 · 0.3.1','<p>人物为合成头像，全部通话均为单机模拟。聊友关系仅在本页有效，刷新或关闭后清除。这里不保存联系方式。客服和聊友无人接听，AI 使用预设内容。不会拨打急救电话。</p><p>语音可能交给浏览器的云端服务处理。树洞入口会关麦。请勿在演示中讲述隐私。没有保密或救援承诺。</p><p>开启语音后，请保持页面在前台。可说“小满，休息吧”关闭麦克风。它不能联系家人、求助或代替照护。</p><details><summary>可用的语音指令</summary><p>没有按钮焦点时，可按空格键试拨、接听或挂断。语音模式下先叫“小满”，再说找客服、找同龄人、找人工智能、学数学、考考我、换个例子、芳草之地、听句祝福、静静陪我、用我的原声、打电话、换个人、模拟来电、接听、拒绝、加好友、确认发送、听来信、同意并回拨、取消、挂断、帮助、说慢点、轻点、报天气、播新闻、唱个曲儿、来个话题、再说一遍、停一下、休息吧。语音识别可能出错，随时可以手动停止。</p></details><details><summary>内容来源与志愿试用</summary><p>新闻来自<a href="https://www.shanghai.gov.cn/nw17239/20261216/e62694e872bc4dcba8d92ad42ab65f18.html" target="_blank" rel="noopener noreferrer">上海市政府网站 2026 年 12 月 16 日的宝山文旅报道</a>。天气取自 2026 年 12 月 22 日上海天气快照。小曲为原创合成音。</p><p>试用时请先介绍模拟性质。让体验者自己选择开始、暂停和结束，不记录谈话内容。目前没有真人匹配或报名服务。</p></details><a href="/?sample=voice#choice">试试漏掉一个「别」字</a><a href="xiaoman-source.zip" download>下载原型源码包</a><a href="https://github.com/AnimaFoundry/starheart-house-papers/tree/main/papers/xiaoman">GitHub · 公开源码与测试</a><a href="/lab/">返回 AnimaFoundry 实验室</a><a href="?lang=en">English</a>');return
  }
  if(a==='menu'){
   cancel();render();
@@ -266,8 +275,11 @@ function dispatch(a,spoken=false){
  if(a==='home'){goHome();return}
  if(a==='back'){
   if(state==='end'){goHome();return}
-  if(state==='inbox')person=previousPerson;
-  if(state==='request'||state==='inbox'){state=prior;caption='已取消邀请';render();speak(caption,false);return}
+  if(state==='request'||state==='inbox'){
+   const declined=state==='inbox';
+   if(declined)person=previousPerson;
+   state=prior;caption=declined?'对方选择了先不加。':'已取消邀请';render();speak(caption,false);return
+  }
   if(state==='incoming'){goHome();speak('已拒接。',false);return}
   render();return
  }
@@ -275,15 +287,16 @@ function dispatch(a,spoken=false){
  if(a==='incoming'&&state==='home'){state='incoming';render();speak(name()+'的模拟来电。想接请说接听，不想接就说不接。',false,()=>{if(ready){armed=Date.now()+15000;cue()}});return}
  if(a==='next'&&['home','end'].includes(state)){person=1-person;state='home';render();speak('现在是'+name()+'。',false);return}
  if(a==='add'&&['home','call','end'].includes(state)&&!friend[person]){
-  prior=state;previousPerson=person;state='request';render();speak('给'+name()+'发一封聊友邀请吗？请说确认发送，或者取消。',false,()=>{if(ready){armed=Date.now()+15000;cue()}});return
+  prior=state;previousPerson=person;state='request';render();speak(withScope('给'+name()+'发一封聊友邀请吗？请说确认发送，或者取消。'),false,()=>{if(ready){armed=Date.now()+15000;cue()}});return
  }
  if(a==='yes'&&state==='request'){
-  person=1-previousPerson;state='inbox';render();speak('现在模拟收信人。'+name()+'想和您做聊友。请说同意并回拨，或先不加。',false,()=>{if(ready){armed=Date.now()+15000;cue()}});return
+  person=1-previousPerson;state='inbox';render();speak(withScope('现在模拟收信人。'+name()+'想和您做聊友。请说同意并回拨，或先不加。'),false,()=>{if(ready){armed=Date.now()+15000;cue()}});return
  }
- if(a==='read'&&['inbox','request'].includes(state)){caption='“下次有空，我们再聊聊？”';speak('下次有空，我们再聊聊？');return}
+ if(a==='read'&&['inbox','request'].includes(state)){caption='“愿意和我做聊友吗？”';speak(withScope('愿意和我做聊友吗？'));return}
  if(a==='answer'&&['inbox','incoming'].includes(state)){
-  if(state==='inbox'){friend[previousPerson]=true;friend[person]=true;person=previousPerson}
-  begin();return
+  const accepted=state==='inbox';
+  if(accepted){friend[previousPerson]=true;friend[person]=true;person=previousPerson}
+  begin(accepted);return
  }
  if(a==='repeat'&&last){if(last==='♪'){if(bot())sayLine('再哼一遍。',false,playSong);else playSong();return}caption=last;speak(last);return}
  if(a==='song'){if(bot()){sayLine('这一小段叫窗前的风。',false,playSong)}else playSong();return}
@@ -295,7 +308,7 @@ function dispatch(a,spoken=false){
  else if(a==='pitch'){youth=!youth;caption=youth?'这是轻快的声音。':'这是原来的声音。'}
  else if(a==='light'){bright=!bright;caption=bright?'已打开照片柔光。':'已恢复原照。'}
  else if(a==='hang'){disable();caption='麦克风已关闭。'}
- else if(a==='add'&&friend[person])caption='已经是聊友了。';
+ else if(a==='add'&&friend[person]){caption='你们已是本页的模拟聊友。';speak(withScope(caption));return}
  else caption='没听明白。请再说一次，或说“小满，帮助”。';
  speak(caption,!['unknown','light','pitch','vol','speed','off','hang'].includes(a));
 }

@@ -113,3 +113,14 @@ html[lang=en] [data-state=call] #line{font-size:clamp(1.16rem,4.3vw,1.35rem)}
  [data-state=call] #notice{font-size:1rem}
  [data-state=call] #identity{font-size:1rem}
 }
+
+/* An invitation cannot outlive this demo page. Never hide the main actions to explain that limit. */
+#peer-scope{color:#245447;font-size:clamp(1.06rem,4vw,1.2rem);line-height:1.44;width:min(100%,400px);text-wrap:balance}
+body:has(#peer-scope:not([hidden])) .face{width:clamp(114px,min(40vw,20svh),195px);margin-block:12px}
+body[data-state=call]:has(#peer-scope:not([hidden])) .face{width:min(31vw,15svh,158px)}
+@media(max-height:740px){
+ body:has(#peer-scope:not([hidden])) main{gap:6px;padding-top:5px}
+ body:has(#peer-scope:not([hidden])) .face{margin-block:7px}
+ body:has(#peer-scope:not([hidden])) #actions{gap:7px;margin-top:4px}
+ body:has(#peer-scope:not([hidden])) #actions button{min-height:52px;padding-block:7px}
+}

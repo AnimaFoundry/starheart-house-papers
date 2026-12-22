@@ -84,3 +84,5 @@ body[data-page=quiet] #line{color:#275745}
 .letter .right{text-wrap:balance}
 body[data-page=quiet] #actions .choice{font-size:1.32rem}
 body[data-page=quiet] #line{font-size:1.4rem}
+
+.letter .demo-limit{border-left:3px solid #8ba993;padding-left:1rem;color:#335c51;font-size:1.045rem;line-height:1.7;margin:1em 0}

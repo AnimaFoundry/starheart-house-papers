@@ -11,3 +11,39 @@ en hang "Helper, do not hang up" -> "Helper, hang up"
 en natural "Helper, do not use my original voice" -> "Helper, use my original voice"
 en answer "Helper, do not answer" -> "Helper, answer"
 Six constructed collisions after deleting the negation. This checks parser output, not call execution or real-world error rates.
+PASS zh letter, mutual consent and session limit
+PASS zh founding wish, dignity and spring
+PASS zh care entry from initial
+PASS zh care entry from math
+PASS zh care entry from garden
+PASS zh phone only, no automatic call or mic
+PASS zh invite and read before acceptance
+PASS zh accepted callback, visible and spoken scope through hang-up
+PASS zh same document redial, fresh document reset
+PASS zh home, voice sample and same-page return keep scope
+PASS zh call cancel keeps both unpaired
+PASS zh call decline keeps both unpaired
+PASS zh end cancel keeps both unpaired
+PASS zh end decline keeps both unpaired
+PASS zh decline distinguished from sender cancellation
+PASS zh ordinary incoming call does not create a peer
+PASS zh explicit quiet stops mock mic and speech
+PASS en letter, mutual consent and session limit
+PASS en founding wish, dignity and spring
+PASS en care entry from initial
+PASS en care entry from math
+PASS en care entry from garden
+PASS en phone only, no automatic call or mic
+PASS en invite and read before acceptance
+PASS en accepted callback, visible and spoken scope through hang-up
+PASS en same document redial, fresh document reset
+PASS en home, voice sample and same-page return keep scope
+PASS en call cancel keeps both unpaired
+PASS en call decline keeps both unpaired
+PASS en end cancel keeps both unpaired
+PASS en end decline keeps both unpaired
+PASS en decline distinguished from sender cancellation
+PASS en ordinary incoming call does not create a peer
+PASS en explicit quiet stops mock mic and speech
+PASS both no app storage or direct audio/network upload API
+XM-CARE-03-R1 35 passed, 0 failed, 35 total. Synthetic DOM and speech mocks only.

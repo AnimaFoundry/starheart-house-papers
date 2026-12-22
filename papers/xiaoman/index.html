@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="application-version" content="0.3.1">
 <meta name="theme-color" content="#faf7ed">
 <meta name="referrer" content="no-referrer">
 <title>小满电话 · 等我也老了 · AnimaFoundry</title>
@@ -10,13 +11,13 @@
 <meta property="og:title" content="小满电话 · 等我也老了">
 <meta property="og:description" content="一部想留给年老的自己，也想留给每个人的电话。">
 <meta property="og:image" content="https://animafoundry.ai/lab/xiaoman/spring.webp">
-<link rel="stylesheet" href="letter.css?v=3">
-<link rel="stylesheet" href="app.css?v=3">
-<script defer src="language.js?v=3"></script>
-<script defer src="voice.js?v=3"></script>
-<script defer src="modes.js?v=3"></script>
-<script defer src="app.js?v=3"></script>
-<script defer src="letter.js?v=3"></script>
+<link rel="stylesheet" href="letter.css?v=031">
+<link rel="stylesheet" href="app.css?v=031">
+<script defer src="language.js?v=031"></script>
+<script defer src="voice.js?v=031"></script>
+<script defer src="modes.js?v=031"></script>
+<script defer src="app.js?v=031"></script>
+<script defer src="letter.js?v=031"></script>
 </head>
 <body>
 <div id="letters">
@@ -39,7 +40,8 @@
 <div class="chapters pagewidth">
 <section>
 <div><div class="smalltype">一　/　爱老</div><h2>九十五岁了，<br>我也想自己打这通电话。</h2></div>
-<div><p>哪怕眼睛看不清了，手指也不太听使唤，我想找老朋友时，能不能不用等孩子下班，替我翻通讯录？</p><p>所以，我们给照片留了很大的位置。点一下就能试拨。也可以开启语音，说“小满，找同龄人”。聊得投缘，两个人都愿意，下一次就还能找到彼此。今天想听别人说话，明天，我也可以是接电话的那个人。</p>
+<div><p>哪怕眼睛看不清了，手指也不太听使唤，我想找老朋友时，能不能不用等孩子下班，替我翻通讯录？</p><p>所以，我们给照片留了很大的位置。点一下就能试拨。也可以开启语音，说“小满，找同龄人”。我盼着有一天，两个人聊得投缘，也都愿意，明天就还能找到彼此。今天我想找人说说话，明天，我也可以是接起电话、听别人说话的那个人。</p>
+<p class="demo-limit">现在，您可以在一台设备上轮流试着发出和接收邀请。双方都愿意才成为模拟聊友。刷新或关闭这页后，要重新邀请。这里不保存联系方式。</p>
 <button class="text-act" data-try="phone">试试大头像和语音操作 <span aria-hidden="true">→</span></button></div></section>
 <section>
 <div><div class="smalltype">二　/　暂时忘了年龄</div><h2>老师，再出一道。</h2></div>
@@ -77,7 +79,8 @@
 <div class="chapters pagewidth">
 <section>
 <div><div class="smalltype">01   /   Care</div><h2>At 95, I still want to make my own calls.</h2></div>
-<div><p>If I can barely see the screen and my hands shake, why should I have to wait for my children to get home to find a friend in my contacts?</p><p>That is why a single tap on a large portrait starts a practice call. With voice enabled I can say “Helper, call a peer.” If we both want to talk again, we can accept an invitation. Tomorrow I might be the one who picks up and listens.</p>
+<div><p>If I can barely see the screen and my hands shake, why should I have to wait for my children to get home to find a friend in my contacts?</p><p>That is why a single tap on a large portrait starts a practice call. With voice enabled I can say “Helper, call a peer.” I hope that one day, if we both want to, we can find each other again tomorrow. Today I might need someone to talk to. Tomorrow I might be the one who picks up and listens.</p>
+<p class="demo-limit">For now, you can try both sides of an invitation on one device. Both people must agree. Refreshing or closing this page clears the simulated connection. No contact details are saved.</p>
 <button class="text-act" data-try="phone">Try the simple phone <span aria-hidden="true">→</span></button></div></section>
 <section>
 <div><div class="smalltype">02   /   Forgetting my age</div><h2>One more question, please.</h2></div>
@@ -111,6 +114,7 @@
 <h1 id="name">陈阿姨</h1>
 <div id="identity"></div>
 <div id="line" aria-live="polite">点一下照片，就能打电话</div>
+<p id="peer-scope" hidden></p>
 <div id="actions"></div>
 <div id="notice" role="status"></div>
 </main>

@@ -1,4 +1,8 @@
-# 小满电话 · Xiaoman 0.3
+# 小满电话 · Xiaoman 0.3.1
+
+两个人都愿意，就可以在这一页再聊一次。刷新或关闭页面后，需要重新邀请。小满不保存联系方式。
+
+If both people agree, they can talk again on this page. Refreshing or closing it clears the simulated connection. Xiaoman does not save contact details.
 
 [中文故事与试拨](https://animafoundry.ai/lab/xiaoman/?lang=zh) · [Try in English](https://animafoundry.ai/lab/xiaoman/?lang=en) · [漏听一个字](https://animafoundry.ai/?sample=voice#choice) · [A missing word](https://animafoundry.ai/en/?sample=voice#choice)
 
@@ -43,11 +47,12 @@ node test.cjs
 node flow-test.cjs
 node english-test.cjs
 node negation.cjs
+node care-review.cjs
 ```
 
-这些测试验证指令解析、模拟语音和通话状态、英文界面，以及中英文各三组人为删掉否定词的例子。它们无法测量真实误听率、用户接受度或设备兼容性。
+关怀复验覆盖来信、邀请与拒绝、同页再拨和重新打开后的状态，以及第一次、课后、从芳草之地返回三条入口。其他测试验证指令解析、模拟语音和通话状态、英文界面，以及中英文各三组人为删掉否定词的例子。它们无法测量真实误听率、用户接受度或设备兼容性。
 
-The tests check command parsing, mocked call and speech events, English interactions and six constructed transcript errors. They cannot estimate real acoustic failure rates, device compatibility or usability. See LICENSE for the accompanying project terms.
+The care checks exercise both languages, consent, page lifetime and the three paths into the peer selector. The other tests check command parsing, mocked call and speech events, English interactions and six constructed transcript errors. They cannot estimate real acoustic failure rates, device compatibility or usability. See LICENSE for the accompanying project terms.
 
 
 ## Evidence and limits
