@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>自主行动实验室 · AnimaFoundry</title>
+<style>
+:root{--paper:#faf9f4;--ink:#123833;--teal:#087369;--rust:#b44a26;--line:#d3dcd4;--sub:#4c6864;--serif:Georgia,'Songti SC',STSong,'Noto Serif CJK SC',serif;--mono:'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif}button,a,summary,input{cursor:pointer;touch-action:manipulation}button,input{font:inherit;color:inherit}button{background:none;border:0;padding:7px 10px;border-radius:5px}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f69052;outline-offset:3px}button:hover{background:#e5ede7}a{color:var(--teal)}main{max-width:1260px;width:91%;margin:auto}
+header,nav,.row,.player,footer,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:18px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.brand{gap:9px;font:600 24px Georgia;letter-spacing:-1px}.brand svg{width:40px}header span,.kicker,footer,.num{font:12px/1.5 var(--mono);letter-spacing:.06em}header span{color:var(--sub);margin-left:auto}#lang{border:1px solid var(--line);font-size:14px}nav{justify-content:start;border-bottom:1px solid var(--line);gap:28px}nav button{border-radius:0;padding:16px 0 13px;color:var(--sub);position:relative;border-bottom:3px solid transparent}nav button[aria-pressed=true]{border-color:var(--rust);color:var(--ink);font-weight:650}nav b{font:13px var(--mono);color:var(--rust);margin-right:9px}
+h1,h2,h3,p{margin:0}h1,h2{font:500 clamp(32px,3.3vw,51px)/1.3 var(--serif);letter-spacing:-.025em;text-wrap:balance}h2{font-size:25px}h3{font-size:15px;font-weight:650}.intro{padding:30px 0 24px}.intro p{color:var(--sub);margin-top:10px;font-size:16px;max-width:920px}.kicker{color:var(--rust);margin-bottom:10px;text-transform:uppercase;letter-spacing:.11em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,31%);gap:24px;align-items:start}
+.panel{background:#103b37;color:#faf9f4;border-radius:14px;padding:21px 24px 14px;overflow:hidden;min-width:0}
+.panel .row{flex-wrap:wrap}.panel .num{color:#add1c7}#chart{margin:12px 0 4px}svg{display:block}#chart svg{width:100%;height:auto;overflow:visible}
+.legend{display:flex;gap:8px 18px;flex-wrap:wrap;color:#eff8f1;font-size:13px;padding-top:8px}.legend span{display:inline-flex;align-items:center;gap:7px}.legend i{width:17px;height:0;border-top:3px solid}
+.player{padding-top:10px;border-top:1px solid #ffffff26}.player button{background:#e3faec;color:var(--ink);min-width:86px;font-weight:600;font-size:14px}.player button:hover{background:white}.player input{flex:1;min-width:40px;accent-color:#94dfbf}.player output{color:#faf9f4;min-width:64px;text-align:right;font:14px var(--mono)}
+aside{padding:0 4px}.row button{border:1px solid var(--line);font-size:13px}.group{display:flex;gap:4px;background:#e9eee8;border-radius:7px;padding:4px;margin:11px 0 14px}.group button{flex:1;font-size:14px;padding:6px 2px;line-height:1.45}.group [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0f35251a;color:#0d655b;font-weight:bold}.range{display:block;margin-top:10px}.range span{display:flex;justify-content:space-between;gap:5px;align-items:center;font-size:14px}.range output{font:14px var(--mono);color:var(--teal)}input[type=range]{width:100%;display:block;margin:0;height:27px;accent-color:var(--teal)}
+.short,.note,#advice,.plain{font-size:14px;color:var(--sub)}.short{margin:6px 0 10px}#advice{margin-top:10px;padding-left:13px;border-left:3px solid var(--rust)}
+summary{color:var(--teal);font-weight:600;margin-top:10px;padding:6px 0}#data{margin-top:15px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);text-align:right;padding:9px 5px;white-space:nowrap}th{text-align:right;font-size:13px;color:var(--sub);font-weight:500}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}.ok{color:#026c57}.miss,.exit{color:var(--rust)}.box{overflow-x:auto}.note{margin-top:11px}.take{font:500 19px/1.6 var(--serif);margin:18px 0 0;color:var(--ink)}
+.edge{margin-top:22px;padding:21px 0 0;border-top:1px solid var(--line)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.btn{background:var(--ink);color:white;padding:9px 15px;font-size:14px}.btn:hover{background:var(--teal)}.second{border:1px solid #93ada4;font-size:14px}.actions button{flex:1}.compare{padding:21px;background:#edf1eb;border-radius:12px;margin:24px 0 0}.compare h2{font-size:22px;margin-bottom:10px}.compare .box{margin:8px 0}.compare p{margin:9px 0}.compare[hidden]{display:none}
+#method{margin:25px 0 16px;border-top:1px solid var(--line);padding:6px 0 0}#method>summary{font:500 22px/1.5 var(--serif);color:var(--ink)}#method p{margin:12px 0;max-width:92ch}code{background:#e5eee8;padding:1px 4px;overflow-wrap:anywhere;color:var(--ink)}footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--sub);letter-spacing:0;flex-wrap:wrap}
+@media(max-width:950px){main{width:93%}.panel{padding:18px 15px 12px}.layout{gap:17px;grid-template-columns:minmax(0,1fr) 285px}th,td{font-size:13px}}
+@media(max-width:800px){main{width:92%;max-width:680px}.layout{display:flex;flex-direction:column;gap:25px}.layout>*{width:100%}aside{padding:0}.intro{padding:21px 0 16px}.intro p{font-size:15px}.brand{font-size:21px}.brand svg{width:34px}header{padding:10px 0}header span{display:none}nav{justify-content:space-between;gap:7px}nav button{font-size:14px;padding:13px 0 10px}nav b{margin-right:5px;font-size:11px}.kicker{font-size:11px}h1{font-size:30px}.panel{border-radius:10px;padding:14px 11px 11px}.panel .num{font-size:11px}.panel h3{font-size:14px}.legend{font-size:12px;gap:4px 10px}.legend i{width:11px}.player{gap:9px}.player button{min-width:65px}.player output{min-width:52px;font-size:12px}.compare{padding:13px}.take{font-size:17px}td,th{font-size:12px;padding:7px 2px}.row{gap:6px}.range{margin-top:14px}#params{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.range span{font-size:13px;flex-wrap:wrap}.range output{font-size:13px}.compare th{white-space:normal}.panel .row{gap:3px}}
+@media(max-width:410px){.legend{font-size:11px}.intro p{font-size:14px}nav b{display:none}nav button{font-size:13px}h1{font-size:27px}.panel h3{font-size:13px}}
+@media print{.actions,.player,#reset,header button{display:none}body{print-color-adjust:exact}main{width:100%}.layout{display:block}.panel{break-inside:avoid}.compare{break-inside:avoid}input{display:none!important}#chart{max-width:690px}}
+.resources{display:flex;flex-wrap:wrap;gap:9px 22px;margin:14px 0 22px;border-top:1px solid var(--line);padding-top:18px}.resources a{font-size:16px;line-height:1.4;color:var(--teal);font-weight:600;text-underline-offset:4px;padding:4px 0}
+#lang{min-height:44px}body{font-size:16px}.intro p,.note,.short,#advice{font-size:16px}nav button{min-height:44px}
+@media(max-width:460px){header>span{display:none}nav button{font-size:14px}footer{flex-wrap:wrap}.resources{gap:12px 18px}.btn,.second{min-height:44px} }
+</style></head><body><main>
+<header><a style="text-decoration:none;color:inherit" class="brand" href="https://animafoundry.ai/lab/" id="afHome"><svg viewBox="0 0 54 50" fill="none" aria-hidden="true"><circle cx="27" cy="25" r="15.5" fill="#EE5D36"/><g transform="rotate(-32 27 25)"><ellipse cx="27" cy="25" rx="27" ry="9.5" stroke="currentColor" stroke-width="1.6"/><circle cx="49" cy="19.5" r="3" fill="currentColor"/></g><path d="M12 27A15.5 15.5 0 0 1 37.8 14Z" fill="#EE5D36"/></svg>AnimaFoundry</a><span>AGENCY LAB &nbsp; / &nbsp; V0.1</span><button id="lang">English</button></header>
+<nav id="tabs"></nav>
+<div class="intro"><div class="kicker" id="kick"></div><h1 id="heading"></h1><p id="sub"></p></div>
+<div class="layout">
+<section><div class="panel"><div class="row"><h3 id="chartTitle"></h3><span class="num" id="unit"></span></div><div class="legend" id="legend"></div>
+<div id="chart"></div><div class="player"><button id="play"></button><input type="range" id="clock" step="5" min="0" max="2000" value="2000"><output id="time"></output></div></div>
+<div id="data" aria-live="polite"></div></section>
+<aside><div class="row"><h2 id="settings"></h2><button id="reset"></button></div>
+<div id="picker"></div><p class="short" id="sceneInfo"></p>
+<div id="params"></div><details id="more"><summary id="moreTitle"></summary><div id="extra"></div></details>
+<p id="advice"></p>
+<div class="actions"><button class="btn" id="run"></button><button class="second" id="save"></button></div>
+<p class="note" id="boundary"></p>
+</aside></div>
+<div id="case" class="edge"><h2 id="caseTitle"></h2><p class="note" id="caseText"></p><div class="actions" id="presets"></div></div>
+<div class="compare" id="batch" hidden aria-live="polite"></div>
+<details id="method"><summary id="methodTitle"></summary><div class="plain" id="methods"></div></details>
+<div class="resources"><a id="paper" href="https://animafoundry.ai/lab/agency/AgencyLab-Brief.pdf">中英简报</a><a id="code" href="https://github.com/AnimaFoundry/starheart-house-papers/tree/main/papers/agency-lab">GitHub 源码</a><a id="source" href="https://animafoundry.ai/#choice">联合实验</a><a id="package" href="https://animafoundry.ai/lab/agency/AgencyLab-source.zip" download>下载复现包</a><a id="labLink" href="https://animafoundry.ai/lab/">实验室</a></div>
+<footer><span id="foot"></span><span>ANIMAFOUNDRY &nbsp; / &nbsp; AGENCY LAB &nbsp; 0.1.0</span></footer>
+</main>
+<script>
+/*__CORE__*/
+</script>
+<script>
+/*__UI__*/
+</script></body></html>

@@ -1,0 +1,8 @@
+# Agency Lab 0.1.0
+https://animafoundry.ai/lab/agency/?lang=en
+Evidence: deterministic synthetic comparison on a visible development grid, no patient data or physical validation.
+Scope: scripted intent and abstract balance. Separate dimensionless transport example.
+Entry: README.md, code in core.js, numeric checks in verify.js and figures.js.
+Reproduce: node build.js && node verify.js && node figures.js && node replay.js B
+Caveat: grid frequencies have no interpretation as clinical risks. Targets represent geometric contacts only.
+No device control, treatment, dosage or monitoring. Research only.

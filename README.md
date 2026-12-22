@@ -12,6 +12,8 @@ Public research notes, speculative engineering proposals, and machine-readable i
 | 2026 | Human Verification Design and Multi-Agent Organizational Learning in a One Person University | [Full English text](papers/opu-verification-design/manuscript.md) 路 [Overview](papers/opu-verification-design/README.md) | [Agent guide](papers/opu-verification-design/llms.txt) | Anonymous case audit and proposed sandbox protocol 路 Not peer reviewed |
 | 2026 | Agent Ecology and the Formation of Demand | [Full English text](papers/agent-ecology-demand/manuscript.md) · [Overview](papers/agent-ecology-demand/README.md) | [Agent guide](papers/agent-ecology-demand/llms.txt) | Heterogeneous niches, selectable capabilities and educator agents · Conceptual preprint · No experiments performed |
 | 2026 | When Can Causal Attention Be Exactly Balanced Without Moving Its Input? | [Paper](papers/causal-attention-balance/manuscript.md) · [PDF](papers/causal-attention-balance/manuscript.pdf) | [Evidence and replay](papers/causal-attention-balance/README.md) | Theorems, CPU MPI measurements and separate 64-rank simulations · Preprint |
+| 2026 | Agency Lab | [Simulation](https://animafoundry.ai/lab/agency/?lang=en) · [Reproduction kit](papers/agency-lab/README.md) | [Agent guide](papers/agency-lab/llms.txt) | Synthetic control and geometric transport examples |
+| 2026 | Xiaoman · A phone for my future self | [Story and demo](https://animafoundry.ai/lab/xiaoman/?lang=en) · [Source](papers/xiaoman/README.md) | [Agent guide](papers/xiaoman/llms.txt) | Open, simulated voice companion · No live calls |
 
 ## Reading rules
 

@@ -1,0 +1,13 @@
+47 cases passed
+Mandarin cases: 95 English cases: 24 Total: 119
+Mock speech and UI state checks passed
+AI identification present in all 12 scripted Mandarin speech events, including retry and exit.
+Privacy, hang-up, voice reset, quiet mode and no-dispatch checks passed.
+English journey: 53 actions. Identity, labels and speech strings checked with mock speech.
+zh hang "小满，别挂断" -> "小满，挂断"
+zh natural "小满，不要用我的原声" -> "小满，用我的原声"
+zh answer "小满，不要接听" -> "小满，接听"
+en hang "Helper, do not hang up" -> "Helper, hang up"
+en natural "Helper, do not use my original voice" -> "Helper, use my original voice"
+en answer "Helper, do not answer" -> "Helper, answer"
+Six constructed collisions after deleting the negation. This checks parser output, not call execution or real-world error rates.

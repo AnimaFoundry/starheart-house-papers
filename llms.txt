@@ -67,3 +67,13 @@ New conceptual preprints:
   Agent: papers/revocable-shared-control/llms.txt
   Protocol: papers/revocable-shared-control/protocol.json
   Status: CONCEPTUAL PREPRINT / NO EXPERIMENTS PERFORMED / NOT PEER REVIEWED
+- Agency Lab
+  Human: papers/agency-lab/README.md
+  Agent: papers/agency-lab/llms.txt
+  Demo: https://animafoundry.ai/lab/agency/?lang=en
+  Status: SYNTHETIC SIMULATION / NO DEVICE OR CLINICAL VALIDATION
+- Xiaoman
+  Human: papers/xiaoman/README.md
+  Agent: papers/xiaoman/llms.txt
+  Demo: https://animafoundry.ai/lab/xiaoman/?lang=en
+  Status: SCRIPTED PROTOTYPE / NO LIVE CALLS OR EMERGENCY SERVICES

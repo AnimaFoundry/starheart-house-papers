@@ -1,0 +1,20 @@
+PASS I1 known-negative intent never opens without noise or artifact
+PASS I2 injected artifact opens gate and is counted as false
+PASS I3 delayed causal signal reproduces and reacts to seed
+PASS M1 closed form compared with divergent and convergent coordinates
+PASS M2 no cue leaks into unaided or mechanical control
+PASS M3 identical motion prefix up to and including 120 ms
+PASS M4 gain zero reproduces unaided trajectories exactly
+PASS M5 never give credit for an immediate exit or a constrained reach
+PASS M6 stale cue loses a cancellation despite an in-band final position
+PASS M7 uniform bounded pressure and finite trajectories at slider corners
+PASS M8 grid outcomes conserved and paired by speed, scenario and seed
+PASS M9 nested time steps preserve the default single-case outcomes
+PASS N1 geometry uses first intersection even when a step traverses two disks
+PASS N2 no steering gives pathwise equality
+PASS N3 deterministic motion when diffusion and steering vanish
+PASS N4 all particles accounted for under two step sizes and 12 seeds
+PASS B1 bundled HTML contains the tested code and no external scripts
+17 passed [ [ 5, [ 0, 0, 0 ] ], [ 2.5, [ 0, 0, 0 ] ], [ 1.25, [ 0, 0, 0 ] ] ] [ [ 106, 1104, 2312, 318 ], [ 653, 2027, 1127, 33 ] ] [ [ 105, 1129, 2298, 308 ], [ 642, 2078, 1090, 30 ] ]
+PASS 288 numeric SVG cases covering 2 languages, 3 scenes, 3 views, 4 widths, 4 times. No browser or pixel check.
+example-B.json [ 'exit', 'ok', 'miss' ]

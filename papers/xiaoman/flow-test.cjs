@@ -1,0 +1,64 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const spoken=[];const controls={},listeners={},rec=[];
+class Microphone{
+ constructor(){rec.push(this)}
+ start(){this.onstart()}
+ abort(){this.stopped=true;this.onend()}
+}
+const document={hidden:false,body:{dataset:{}},getElementById(id){return controls[id]||={querySelectorAll(){return []},setAttribute(){},addEventListener(){},showModal(){this.open=true},close(){this.open=false}}},addEventListener(k,f){listeners[k]=f}};
+const window={SpeechRecognition:Microphone,addEventListener(){},isSecureContext:true,speechSynthesis:{getVoices(){return []},speak(u){spoken.push(u.text);u.onend()},cancel(){}},SpeechSynthesisUtterance:class{constructor(t){this.text=t}}};
+const ctx=vm.createContext({document,window,SpeechSynthesisUtterance:window.SpeechSynthesisUtterance,setInterval(){},setTimeout(){},clearTimeout(){},console});
+const run=s=>vm.runInContext(s,ctx);
+for(const file of ['language.js','voice.js','modes.js','app.js'])run(fs.readFileSync(file,'utf8'));
+const say=t=>{const phrase=[{transcript:t}];phrase.isFinal=true;run('lastHeard=0');rec.at(-1).onresult({resultIndex:0,results:[phrase]})};
+const check=expr=>assert(run(expr),expr);
+check("state==='home'&&!mic");assert.equal(rec.length,0);
+run("dispatch('consent')");check("panel==='consent'&&!mic");run("dispatch('back')");assert.equal(rec.length,0);
+run("dispatch('consent');dispatch('enable')");check("ready&&mic");
+say('小满给周老师打电话');check("person===1&&state==='call'");
+say('小满，别挂电话');check("state==='call'");
+say('挂断');check("state==='call'");
+say('小满，来个话题');check('caption.includes("早饭")');
+say('小满读新闻');check('caption.includes("新闻回放")');
+say('小满，天气');check('caption.includes("天气示例")');
+say('小满加好友');check("state==='request'&&!friend[person]");
+say('小满确认发送');check("state==='inbox'&&!friend[0]&&!friend[1]");
+say('小满，先不加');check("state==='call'&&!friend[0]&&!friend[1]&&person===1");
+say('小满加好友');say('确认发送');say('同意并回拨');check("state==='call'&&friend[1]&&person===1");
+say('小满休息吧');check("state==='call'&&!mic");assert(rec.at(-1).stopped);
+run("dispatch('enable')");say('小满挂断');check("state==='end'&&!mic");assert(rec.at(-1).stopped);
+run("dispatch('home');dispatch('enable')");say('小满模拟来电');say('不接');check("state==='home'");
+say('小满模拟来电');say('接听');check("state==='call'");
+document.hidden=true;listeners.visibilitychange();check("!mic&&state==='home'");assert(rec.at(-1).stopped);
+document.hidden=false;run("dispatch('enable')");rec.at(-1).onerror({error:'not-allowed'});check("!mic&&!ready");
+run("dispatch('face')");check("state==='call'");run("dispatch('hang')");check("state==='end'");
+console.log('Mock speech and UI state checks passed');
+const action=a=>run('dispatch('+JSON.stringify(a)+')');
+action('home');action('enable');const beginAI=spoken.length;
+say('小满找人工智能');check("bot()&&connected&&state==='call'");
+say('小满学数学');check("page==='math'&&caption.includes('饼')");
+say('小满换个例子');check("caption.includes('茶')");
+say('小满考考我');check("page==='quiz'&&quizIndex===0");
+say('二');check("page==='quiz'&&quizIndex===0&&caption.includes('三轮')");
+say('三');check("page==='quiz'&&quizIndex===1");
+say('两块');check("page==='result'");
+say('小满下课');check("page==='base'");
+say('小满加好友');check("state==='call'&&bot()&&caption.includes('同龄')");
+say('小满芳草之地');check("page==='garden'&&caption.includes('春天到了')");
+say('小满畅想未来');check("page==='future'&&caption.includes('明年春天')&&caption.includes('不用回答')");
+say('小满听句祝福');check("page==='bless'&&!caption.includes('奶与蜜')");
+const beforeQuiet=spoken.length;say('小满静静陪我');check("!mic&&!playing&&page==='quiet'");
+assert.equal(spoken.length,beforeQuiet);
+assert(rec.at(-1).stopped);action('finish');action('hang');check("state==='end'&&!mic");
+const turns=spoken.slice(beginAI);assert(turns.length>8&&turns.every(s=>s.startsWith('我是人工智能。')));
+console.log('AI identification present in all',turns.length,'scripted Mandarin speech events, including retry and exit.');
+action('home');action('enable');say('小满找客服');check("mode==='care'&&connected");
+say('小满树洞');check("page==='tree'&&!mic");assert(rec.at(-1).stopped);
+action('comfort');check("page==='comfort'&&!mic");action('finish');action('practice');check("stage===0&&!mic");action('practiceNext');action('practiceNext');check('stage===2');
+action('urgent');check("page==='urgent'&&!mic&&caption.includes('没有呼叫')");action('home');check("state==='home'");
+action('enable');say('小满找同龄人');check("peer()&&state==='call'&&toneChoice==='auto'");
+say('小满，别用我的原声');check("toneChoice==='auto'");
+say('小满，年轻男声');check("toneChoice==='male'");say('小满，用我的原声');check("toneChoice==='natural'");
+say('小满，挂断');check("toneChoice==='auto'&&!mic");
+action('call');action('enable');say('我喘不过气了');check("page==='urgent'&&!mic&&!connected");action('home');
+console.log('Privacy, hang-up, voice reset, quiet mode and no-dispatch checks passed.');

@@ -1,0 +1,8 @@
+# Xiaoman 0.3 · 小满电话
+Purpose: a phone for my future self. Dignity from birth through ageing, illness and death is a fundamental human right.
+Story and prototype: https://animafoundry.ai/lab/xiaoman/?lang=en
+Minimal phone: https://animafoundry.ai/lab/xiaoman/?lang=en&phone=1
+Scope: optional browser speech, scripted simulation on one device. No human connection, monitoring, emergency dispatch or patient data.
+Evidence: 119 parser checks, mock speech and UI, six intentionally corrupted transcripts. No acoustic accuracy or efficacy claims.
+Reproduce: node test.cjs && node flow-test.cjs && node english-test.cjs && node negation.cjs
+See README.md and tests.log. No external packages needed. No private transcripts.

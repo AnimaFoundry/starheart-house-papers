@@ -1,0 +1,812 @@
+{
+  "version": "0.1.0",
+  "node": "v24.24.0",
+  "synthetic": true,
+  "defaults": {
+    "seed": 42,
+    "scene": "cancel",
+    "noise": 0.24,
+    "lag": 80,
+    "artifact": 0.1,
+    "threshold": 0.6,
+    "speed": 0.19,
+    "delay": 60,
+    "gain": 1,
+    "guard": 0.092,
+    "trigger": 0.045,
+    "D": 0.008,
+    "steer": 0.35,
+    "bias": 0,
+    "flow": 0.56
+  },
+  "checks": [
+    "I1 known-negative intent never opens without noise or artifact",
+    "I2 injected artifact opens gate and is counted as false",
+    "I3 delayed causal signal reproduces and reacts to seed",
+    "M1 closed form compared with divergent and convergent coordinates",
+    "M2 no cue leaks into unaided or mechanical control",
+    "M3 identical motion prefix up to and including 120 ms",
+    "M4 gain zero reproduces unaided trajectories exactly",
+    "M5 never give credit for an immediate exit or a constrained reach",
+    "M6 stale cue loses a cancellation despite an in-band final position",
+    "M7 uniform bounded pressure and finite trajectories at slider corners",
+    "M8 grid outcomes conserved and paired by speed, scenario and seed",
+    "M9 nested time steps preserve the default single-case outcomes",
+    "N1 geometry uses first intersection even when a step traverses two disks",
+    "N2 no steering gives pathwise equality",
+    "N3 deterministic motion when diffusion and steering vanish",
+    "N4 all particles accounted for under two step sizes and 12 seeds",
+    "B1 bundled HTML contains the tested code and no external scripts"
+  ],
+  "refinement": [
+    {
+      "stepMs": 5,
+      "ok": [
+        144,
+        288,
+        204
+      ],
+      "exit": [
+        252,
+        108,
+        156
+      ],
+      "changed": [
+        0,
+        0,
+        0
+      ],
+      "example": [
+        {
+          "mode": "none",
+          "status": "exit",
+          "minMarginMm": -0.3794073688034305,
+          "exitS": 0.305,
+          "last100msPeakSpeedMmS": null
+        },
+        {
+          "mode": "motion",
+          "status": "ok",
+          "minMarginMm": 20.258606241869092,
+          "exitS": null,
+          "last100msPeakSpeedMmS": 0.5709441839313063
+        },
+        {
+          "mode": "fusion",
+          "status": "miss",
+          "minMarginMm": 3.9532187512711787,
+          "exitS": null,
+          "last100msPeakSpeedMmS": 27.654460170394294
+        }
+      ]
+    },
+    {
+      "stepMs": 2.5,
+      "ok": [
+        144,
+        288,
+        204
+      ],
+      "exit": [
+        252,
+        108,
+        156
+      ],
+      "changed": [
+        0,
+        0,
+        0
+      ],
+      "example": [
+        {
+          "mode": "none",
+          "status": "exit",
+          "minMarginMm": -0.1658574785522865,
+          "exitS": 0.3025,
+          "last100msPeakSpeedMmS": null
+        },
+        {
+          "mode": "motion",
+          "status": "ok",
+          "minMarginMm": 20.34129353612679,
+          "exitS": null,
+          "last100msPeakSpeedMmS": 0.5929601121593613
+        },
+        {
+          "mode": "fusion",
+          "status": "miss",
+          "minMarginMm": 3.953218751271512,
+          "exitS": null,
+          "last100msPeakSpeedMmS": 27.884128214342105
+        }
+      ]
+    },
+    {
+      "stepMs": 1.25,
+      "ok": [
+        144,
+        288,
+        204
+      ],
+      "exit": [
+        252,
+        108,
+        156
+      ],
+      "changed": [
+        0,
+        0,
+        0
+      ],
+      "example": [
+        {
+          "mode": "none",
+          "status": "exit",
+          "minMarginMm": -0.05970795344353852,
+          "exitS": 0.30125,
+          "last100msPeakSpeedMmS": null
+        },
+        {
+          "mode": "motion",
+          "status": "ok",
+          "minMarginMm": 20.382801694918463,
+          "exitS": null,
+          "last100msPeakSpeedMmS": 0.604171772324981
+        },
+        {
+          "mode": "fusion",
+          "status": "miss",
+          "minMarginMm": 4.043273147190024,
+          "exitS": null,
+          "last100msPeakSpeedMmS": 27.052218538588058
+        }
+      ]
+    }
+  ],
+  "gridOrder": [
+    "default",
+    "override 70 mm",
+    "trigger 25 mm",
+    "trigger 25 mm + override 70 mm"
+  ],
+  "grid": [
+    [
+      {
+        "mode": "none",
+        "n": 396,
+        "each": 132,
+        "ok": 144,
+        "exit": 252,
+        "miss": 0,
+        "reach": 48,
+        "cancel": 48,
+        "push": 48,
+        "newExits": 144,
+        "gains": 0,
+        "losses": 144
+      },
+      {
+        "mode": "motion",
+        "n": 396,
+        "each": 132,
+        "ok": 288,
+        "exit": 108,
+        "miss": 0,
+        "reach": 96,
+        "cancel": 96,
+        "push": 96,
+        "newExits": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      {
+        "mode": "fusion",
+        "n": 396,
+        "each": 132,
+        "ok": 204,
+        "exit": 156,
+        "miss": 36,
+        "reach": 48,
+        "cancel": 60,
+        "push": 96,
+        "newExits": 48,
+        "gains": 0,
+        "losses": 84
+      }
+    ],
+    [
+      {
+        "mode": "none",
+        "n": 396,
+        "each": 132,
+        "ok": 144,
+        "exit": 252,
+        "miss": 0,
+        "reach": 48,
+        "cancel": 48,
+        "push": 48,
+        "newExits": 144,
+        "gains": 0,
+        "losses": 144
+      },
+      {
+        "mode": "motion",
+        "n": 396,
+        "each": 132,
+        "ok": 288,
+        "exit": 108,
+        "miss": 0,
+        "reach": 96,
+        "cancel": 96,
+        "push": 96,
+        "newExits": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      {
+        "mode": "fusion",
+        "n": 396,
+        "each": 132,
+        "ok": 288,
+        "exit": 108,
+        "miss": 0,
+        "reach": 96,
+        "cancel": 96,
+        "push": 96,
+        "newExits": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    ],
+    [
+      {
+        "mode": "none",
+        "n": 396,
+        "each": 132,
+        "ok": 144,
+        "exit": 252,
+        "miss": 0,
+        "reach": 48,
+        "cancel": 48,
+        "push": 48,
+        "newExits": 144,
+        "gains": 48,
+        "losses": 96
+      },
+      {
+        "mode": "motion",
+        "n": 396,
+        "each": 132,
+        "ok": 192,
+        "exit": 108,
+        "miss": 96,
+        "reach": 0,
+        "cancel": 96,
+        "push": 96,
+        "newExits": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      {
+        "mode": "fusion",
+        "n": 396,
+        "each": 132,
+        "ok": 216,
+        "exit": 156,
+        "miss": 24,
+        "reach": 48,
+        "cancel": 72,
+        "push": 96,
+        "newExits": 48,
+        "gains": 48,
+        "losses": 24
+      }
+    ],
+    [
+      {
+        "mode": "none",
+        "n": 396,
+        "each": 132,
+        "ok": 144,
+        "exit": 252,
+        "miss": 0,
+        "reach": 48,
+        "cancel": 48,
+        "push": 48,
+        "newExits": 144,
+        "gains": 48,
+        "losses": 96
+      },
+      {
+        "mode": "motion",
+        "n": 396,
+        "each": 132,
+        "ok": 192,
+        "exit": 108,
+        "miss": 96,
+        "reach": 0,
+        "cancel": 96,
+        "push": 96,
+        "newExits": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      {
+        "mode": "fusion",
+        "n": 396,
+        "each": 132,
+        "ok": 288,
+        "exit": 108,
+        "miss": 0,
+        "reach": 96,
+        "cancel": 96,
+        "push": 96,
+        "newExits": 0,
+        "gains": 96,
+        "losses": 0
+      }
+    ]
+  ],
+  "transport": {
+    "counts": [
+      "hit",
+      "off",
+      "out",
+      "pending"
+    ],
+    "arms": [
+      "passive",
+      "guided"
+    ],
+    "coarse": [
+      [
+        106,
+        1104,
+        2312,
+        318
+      ],
+      [
+        653,
+        2027,
+        1127,
+        33
+      ]
+    ],
+    "fine": [
+      [
+        105,
+        1129,
+        2298,
+        308
+      ],
+      [
+        642,
+        2078,
+        1090,
+        30
+      ]
+    ],
+    "seeds": [
+      {
+        "seed": 42,
+        "coarse": [
+          [
+            6,
+            95,
+            185,
+            34
+          ],
+          [
+            36,
+            184,
+            99,
+            1
+          ]
+        ],
+        "fine": [
+          [
+            6,
+            96,
+            185,
+            33
+          ],
+          [
+            35,
+            186,
+            98,
+            1
+          ]
+        ],
+        "changed": [
+          2,
+          2
+        ]
+      },
+      {
+        "seed": 43,
+        "coarse": [
+          [
+            10,
+            84,
+            197,
+            29
+          ],
+          [
+            54,
+            165,
+            99,
+            2
+          ]
+        ],
+        "fine": [
+          [
+            10,
+            84,
+            197,
+            29
+          ],
+          [
+            55,
+            168,
+            95,
+            2
+          ]
+        ],
+        "changed": [
+          0,
+          5
+        ]
+      },
+      {
+        "seed": 44,
+        "coarse": [
+          [
+            7,
+            88,
+            191,
+            34
+          ],
+          [
+            59,
+            173,
+            86,
+            2
+          ]
+        ],
+        "fine": [
+          [
+            8,
+            88,
+            190,
+            34
+          ],
+          [
+            59,
+            176,
+            83,
+            2
+          ]
+        ],
+        "changed": [
+          1,
+          7
+        ]
+      },
+      {
+        "seed": 45,
+        "coarse": [
+          [
+            8,
+            100,
+            185,
+            27
+          ],
+          [
+            54,
+            171,
+            91,
+            4
+          ]
+        ],
+        "fine": [
+          [
+            7,
+            103,
+            184,
+            26
+          ],
+          [
+            52,
+            174,
+            90,
+            4
+          ]
+        ],
+        "changed": [
+          4,
+          3
+        ]
+      },
+      {
+        "seed": 46,
+        "coarse": [
+          [
+            6,
+            89,
+            199,
+            26
+          ],
+          [
+            56,
+            157,
+            104,
+            3
+          ]
+        ],
+        "fine": [
+          [
+            6,
+            90,
+            198,
+            26
+          ],
+          [
+            56,
+            162,
+            99,
+            3
+          ]
+        ],
+        "changed": [
+          1,
+          7
+        ]
+      },
+      {
+        "seed": 47,
+        "coarse": [
+          [
+            9,
+            99,
+            191,
+            21
+          ],
+          [
+            54,
+            172,
+            94,
+            0
+          ]
+        ],
+        "fine": [
+          [
+            9,
+            101,
+            192,
+            18
+          ],
+          [
+            53,
+            176,
+            91,
+            0
+          ]
+        ],
+        "changed": [
+          4,
+          6
+        ]
+      },
+      {
+        "seed": 48,
+        "coarse": [
+          [
+            12,
+            104,
+            182,
+            22
+          ],
+          [
+            55,
+            172,
+            91,
+            2
+          ]
+        ],
+        "fine": [
+          [
+            10,
+            105,
+            184,
+            21
+          ],
+          [
+            55,
+            176,
+            88,
+            1
+          ]
+        ],
+        "changed": [
+          4,
+          6
+        ]
+      },
+      {
+        "seed": 49,
+        "coarse": [
+          [
+            15,
+            98,
+            180,
+            27
+          ],
+          [
+            69,
+            163,
+            87,
+            1
+          ]
+        ],
+        "fine": [
+          [
+            16,
+            101,
+            178,
+            25
+          ],
+          [
+            65,
+            170,
+            84,
+            1
+          ]
+        ],
+        "changed": [
+          7,
+          9
+        ]
+      },
+      {
+        "seed": 50,
+        "coarse": [
+          [
+            9,
+            97,
+            189,
+            25
+          ],
+          [
+            58,
+            158,
+            96,
+            8
+          ]
+        ],
+        "fine": [
+          [
+            9,
+            102,
+            186,
+            23
+          ],
+          [
+            56,
+            161,
+            95,
+            8
+          ]
+        ],
+        "changed": [
+          6,
+          4
+        ]
+      },
+      {
+        "seed": 51,
+        "coarse": [
+          [
+            7,
+            82,
+            210,
+            21
+          ],
+          [
+            45,
+            170,
+            104,
+            1
+          ]
+        ],
+        "fine": [
+          [
+            7,
+            87,
+            205,
+            21
+          ],
+          [
+            45,
+            174,
+            101,
+            0
+          ]
+        ],
+        "changed": [
+          5,
+          6
+        ]
+      },
+      {
+        "seed": 52,
+        "coarse": [
+          [
+            8,
+            72,
+            207,
+            33
+          ],
+          [
+            61,
+            165,
+            90,
+            4
+          ]
+        ],
+        "fine": [
+          [
+            8,
+            75,
+            204,
+            33
+          ],
+          [
+            59,
+            174,
+            83,
+            4
+          ]
+        ],
+        "changed": [
+          3,
+          10
+        ]
+      },
+      {
+        "seed": 53,
+        "coarse": [
+          [
+            9,
+            96,
+            196,
+            19
+          ],
+          [
+            52,
+            177,
+            86,
+            5
+          ]
+        ],
+        "fine": [
+          [
+            9,
+            97,
+            195,
+            19
+          ],
+          [
+            52,
+            181,
+            83,
+            4
+          ]
+        ],
+        "changed": [
+          1,
+          5
+        ]
+      }
+    ]
+  }
+}
