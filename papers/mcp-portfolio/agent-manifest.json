@@ -1,0 +1,35 @@
+{
+  "project": {
+    "name": "MCP Portfolio",
+    "version": "0.1.0",
+    "date": "2026-12-31",
+    "author": "AnimaFoundry",
+    "project_path": "papers/mcp-portfolio",
+    "status": "request_for_comments",
+    "license": "CC0-1.0",
+    "languages": ["en", "zh-CN"]
+  },
+  "truthfulness": {
+    "physical_operation_authority_granted": false,
+    "production_validated": false,
+    "device_data": "synthetic",
+    "live_skydive_integration": false,
+    "model_evaluation_performed": false,
+    "hardware_tested": false,
+    "peer_reviewed": false
+  },
+  "reference": {
+    "wire": "MCP 2025-11-25",
+    "transport": "stdio",
+    "task": "verify_arrival",
+    "edges": {"portfolio": ["desktop", "cell"], "cell": ["body", "sensors"], "body": [], "desktop": [], "sensors": []},
+    "entrypoint": "reference/portfolio.py",
+    "tool_catalog": "tools.json",
+    "traces": "examples/replays.json",
+    "task_receipts": {"verified": 6, "held": 23, "handed_over": 3},
+    "measurement_scope": "32 scripted checks, of which 24 reached the inspection stage"
+  },
+  "specification": "RFC.md",
+  "planned_research": "EVALUATION.md",
+  "public_lab": {"zh-CN": "https://animafoundry.ai/lab/mcp-portfolio/", "en": "https://animafoundry.ai/en/lab/mcp-portfolio/"}
+}

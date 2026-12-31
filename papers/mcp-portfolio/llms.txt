@@ -1,0 +1,15 @@
+# MCP Portfolio 0.1.0
+AnimaFoundry | CC0-1.0 | independent draft | simulation only | 2026-12-31
+Human overview: README.md
+Task contract: RFC.md
+Machine manifest: agent-manifest.json
+MCP tool input schemas by service: tools.json
+Synthetic frames: examples/replays.json
+Reproduction: python -B reference/check.py
+Evidence comparison: python -B reference/compare.py
+Proposed separate experiment: EVALUATION.md
+Lab: https://animafoundry.ai/en/lab/mcp-portfolio/
+Scope: real local stdio MCP exchanges, synthetic devices and observations.
+No hardware, model, live UI or Skydive access. No authority to operate equipment.
+The field scenario and the keys reveal fixture identity. Exclude these records from blind evaluation.
+If evidence, control state or scope is unknown, withhold automatic verification.

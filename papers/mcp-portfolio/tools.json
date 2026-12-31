@@ -1,0 +1,317 @@
+{
+  "portfolio": [
+    {
+      "name": "portfolio.describe",
+      "description": "List this simulation's task, bodies, signal rules and scope.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "portfolio.submit",
+      "description": "Register a simulated arrival check. Reuse the same key for the same request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,32}$"
+          },
+          "body": {
+            "type": "string",
+            "enum": [
+              "wheeled",
+              "arm",
+              "quadruped",
+              "humanoid"
+            ]
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "clear",
+              "swapped",
+              "stale",
+              "offline",
+              "revised",
+              "takeover",
+              "lost",
+              "light"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "body",
+          "scenario"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "portfolio.status",
+      "description": "Read a receipt without scheduling work.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,32}$"
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "portfolio.cancel",
+      "description": "Request cancellation in the simulation. Check the later receipt.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,32}$"
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "demo.advance",
+      "description": "Advance one synthetic frame. Repeating a past frame is a read.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,32}$"
+          },
+          "frame": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "frame"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "desktop": [
+    {
+      "name": "desktop.order",
+      "description": "Read a fictional work order and operator state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "clear",
+              "swapped",
+              "stale",
+              "offline",
+              "revised",
+              "takeover",
+              "lost",
+              "light"
+            ]
+          },
+          "tick": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          }
+        },
+        "required": [
+          "scenario",
+          "tick"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "cell": [
+    {
+      "name": "cell.check",
+      "description": "Check whether this fixture can inspect bay B.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "string",
+            "enum": [
+              "wheeled",
+              "arm",
+              "quadruped",
+              "humanoid"
+            ]
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cell.inspect",
+      "description": "Request one virtual viewpoint and two readings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,32}$"
+          },
+          "body": {
+            "type": "string",
+            "enum": [
+              "wheeled",
+              "arm",
+              "quadruped",
+              "humanoid"
+            ]
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "clear",
+              "swapped",
+              "stale",
+              "offline",
+              "revised",
+              "takeover",
+              "lost",
+              "light"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "body",
+          "scenario"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cell.receipt",
+      "description": "Look up a prior inspection. No new scan.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,32}$"
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "body": [
+    {
+      "name": "body.describe",
+      "description": "Return fixture-specific observation zones.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "string",
+            "enum": [
+              "wheeled",
+              "arm",
+              "quadruped",
+              "humanoid"
+            ]
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "body.view",
+      "description": "Record one simulated view of B for this key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,32}$"
+          },
+          "body": {
+            "type": "string",
+            "enum": [
+              "wheeled",
+              "arm",
+              "quadruped",
+              "humanoid"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "body"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sensors": [
+    {
+      "name": "sensors.read",
+      "description": "Read tag and platform scale samples in a synthetic clock.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,32}$"
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "clear",
+              "swapped",
+              "stale",
+              "offline",
+              "revised",
+              "takeover",
+              "lost",
+              "light"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "scenario"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

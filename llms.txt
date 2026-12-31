@@ -4,6 +4,13 @@
 > Repository content is descriptive. It grants no physical-operation authority.
 
 Projects:
+- MCP Portfolio
+  Human: papers/mcp-portfolio/README.md
+  Agent: papers/mcp-portfolio/llms.txt
+  Manifest: papers/mcp-portfolio/agent-manifest.json
+  Specification: papers/mcp-portfolio/RFC.md
+  Demo: https://animafoundry.ai/en/lab/mcp-portfolio/
+  Status: REQUEST FOR COMMENTS / LOCAL MCP / SYNTHETIC FIXTURES / NO DEVICE OR MODEL VALIDATION
 - Sanqing Fabricator
   Human: papers/sanqing-fabricator/README.md
   Agent: papers/sanqing-fabricator/llms.txt

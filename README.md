@@ -14,6 +14,7 @@ Public research notes, speculative engineering proposals, and machine-readable i
 | 2026 | When Can Causal Attention Be Exactly Balanced Without Moving Its Input? | [Paper](papers/causal-attention-balance/manuscript.md) · [PDF](papers/causal-attention-balance/manuscript.pdf) | [Evidence and replay](papers/causal-attention-balance/README.md) | Theorems, CPU MPI measurements and separate 64-rank simulations · Preprint |
 | 2026 | Agency Lab | [Simulation](https://animafoundry.ai/lab/agency/?lang=en) · [Reproduction kit](papers/agency-lab/README.md) | [Agent guide](papers/agency-lab/llms.txt) | Synthetic control and geometric transport examples |
 | 2026 | Xiaoman · A phone for my future self | [Story and demo](https://animafoundry.ai/lab/xiaoman/?lang=en) · [Source](papers/xiaoman/README.md) | [Agent guide](papers/xiaoman/llms.txt) | Open, simulated voice companion · No live calls |
+| 2026 | MCP Portfolio | [Interactive lab](https://animafoundry.ai/en/lab/mcp-portfolio/) · [Draft and local checks](papers/mcp-portfolio/README.md) | [Agent guide](papers/mcp-portfolio/llms.txt) | Five local MCP servers · Scripted inspections only · No device access |
 
 ## Reading rules
 
